@@ -23,13 +23,15 @@ Authenticated Clinic users can use `GET /api/users/me` and `PUT /api/users/me` t
 
 `GET /api/users/me/photo`, `POST /api/users/me/photo`, and `DELETE /api/users/me/photo` are scoped to the current Clinic user. Upload accepts JPEG, PNG, or WebP up to 2 MB. Photos live in a tenant-linked record, separate from the user list, and are removed with the user.
 
-Language and theme are personal browser preferences. Profile Settings offers the same choices as the account menu. Photo changes are saved to the backend; name and email updates are persisted in the existing user and Identity records.
+Language and theme are personal browser preferences. Light is the initial theme unless the browser has a saved dark preference. Profile Settings offers the same choices as the account menu. Photo changes are saved to the backend; name and email updates are persisted in the existing user and Identity records.
 
 ## Account state
 Use business active state from current backend foundation plus Identity state. Do not resurrect sessions after reactivation. Email uniqueness/Identity conflicts return 409 where applicable.
 
 ## UI
-Employees list: name/email/phone/roles/Super User/status/actions. Create/edit forms; roles multi-select; explicit Super User warning; status confirmation. Roles & Permissions: role tabs + localized permission matrix, read-only grants in V1 unless a later decision explicitly enables editing.
+Employees list: name/email/phone/roles/Super User/status/actions. Create/edit forms; roles multi-select; explicit Super User warning; status confirmation. Roles & Permissions is a separate page with a selectable role list and localized permission details, read-only grants in V1 unless a later decision explicitly enables editing.
+
+Use the shared compact page header and section panel pattern for Employees and Roles & Permissions. The read-only roles view has a selectable role list with a permission count and a separate searchable detail pane with permission keys, localized descriptions, group filters and grant indicators. Selecting a role changes the details without changing grants.
 
 ## Tests
 Multi-role union, Admin all catalog, role replacement revocation, protected Super User, last Super User, self-disable, inactive login, cross-tenant IDs, dual-permission create, Identity transaction rollback, localized catalog.

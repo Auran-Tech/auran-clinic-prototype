@@ -19,7 +19,7 @@ Open visit → start doctor session → review permitted profile/history → rec
 Admin opens Configuration → add/reorder/enable sections/fields/statuses/order sections → validate references → save/audit → UI renders config on next load. Historical records remain readable.
 
 ## Reports
-Reports → choose report → set filters → preview → adjust → export same filters PDF/Excel.
+Reports → choose a report from the list → set filters in its dialog → preview the applied result → adjust filters or refresh → export that result as PDF, Excel, or CSV when permitted.
 
 ## User management
 Employees → Create → profile/password/roles → optional Super User only by Super User → create transaction → user logs in. Role replacement/deactivation revokes sessions. Last Super User operation blocked.

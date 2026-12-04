@@ -13,7 +13,7 @@ Normal interactive list/search endpoints should be designed for sub-second serve
 Serilog structured logs; `X-Correlation-ID`; `/health/live` process health and `/health/ready` dependency/database readiness; exception middleware returns safe envelope; audit for privileged/domain actions. No stack traces in production responses.
 
 ## Localization/time
-API messages/catalog support English/Arabic resources. Store UTC; use clinic TimeZoneId for business day and display. Locale/date/time formats are presentation settings. Angular architecture must support RTL without feature rewrites.
+API messages/catalog support English/Arabic resources. Store UTC; use clinic TimeZoneId for business day and display. Locale/date/time formats are presentation settings. The React frontend must support RTL without feature rewrites.
 
 ## Accessibility
 Keyboard usable, visible focus, semantic labels, contrast, status not by color alone, validation announced/readable. Target WCAG 2.1 AA for production UI.
@@ -22,4 +22,4 @@ Keyboard usable, visible focus, semantic labels, contrast, status not by color a
 Current evergreen Chrome/Edge/Firefox/Safari; desktop-first clinic operations with usable tablet widths. Critical workflows must not depend on hover.
 
 ## Maintainability
-.NET 8 modular monolith, Angular feature architecture, no customer forks, migrations/tests/docs with behavior, stable permission/error codes, generated Swagger usable as integration contract.
+.NET 10 modular monolith, React feature architecture, no customer forks, migrations/tests/docs with behavior, stable permission/error codes, generated Swagger usable as integration contract.

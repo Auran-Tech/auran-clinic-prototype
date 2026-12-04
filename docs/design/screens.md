@@ -1,7 +1,7 @@
 # V1 Screen Contracts
 
 ## Global shell
-Authenticated clinic shell: branded sidebar/topbar, current user/roles, clinic name, logout, permission-filtered navigation. Navigation: Dashboard, Patients, Live Queue, Visits, Pending Docs, Follow-ups, Reports, Employees, Roles & Permissions, Configuration, Settings, Audit, System Guide as permitted. Every screen defines loading, empty, validation, forbidden and server-error states.
+Authenticated clinic shell: branded sidebar/topbar, current user/roles, clinic name, logout, permission-filtered navigation. Navigation: Dashboard, Patients, Live Queue, Visits, Pending Docs, Follow-ups, Reports, Employees, Roles & Permissions, Configuration, Settings, System Guide as permitted. The clinic audit log has no user-facing page; backend audit recording continues. Every screen defines loading, empty, validation, forbidden and server-error states.
 
 **Startup and connection interruption:** Show the branded Auran loading screen immediately while the frontend bundle and initial `/health/ready` check complete. After readiness succeeds, open the requested screen. Check readiness periodically. On failure, keep the current Clinic or Platform screen in memory and show a compact amber “Retrying Connection (Ns)” banner for three timed retries, then show “Disconnected” with a manual retry button. Continue slower background readiness checks and retry immediately when the browser reports a possible reconnection. Return to the same page only after readiness succeeds; refetch reads. A failed or queued write must never be represented as saved.
 
@@ -29,13 +29,13 @@ List filters date/doctor/status/documentation. Visit workspace: patient context,
 Filters + table patient/doctor/recommended date/recommendation/status; edit status/recommendation if Manage.
 
 ## Reports
-Report cards → report-specific filter form → preview table → Export PDF/Excel. Export button requires Reports_Export.
+Report list → report-specific Filters dialog → Preview dialog with table and PDF/Excel/CSV actions. Export actions require Reports_Export. The current PDF action uses browser Print / Save as PDF; branded server-generated PDF remains target work.
 
 ## Employees
 List user, email, phone, roles, Super User, active status. Create/edit; roles multi-select; activate/deactivate; protected Super User messaging.
 
 ## Roles & Permissions
-Role tabs (ADMIN/RECEPTIONIST/DOCTOR/NURSE), permission groups and localized descriptions. Built-in grants read-only in V1 unless catalog/product decision changes.
+Separate Roles & Permissions page with a selectable role list, permission counts, search, group filters and localized permission details. Built-in grants are visibly read-only in V1 unless a later catalog/product decision changes.
 
 ## Configuration
 Tabs: Workflow; Patient Profile; Clinical Fields; Clinical Order Sections. CRUD/reorder/enable-disable with reference-safe behavior.

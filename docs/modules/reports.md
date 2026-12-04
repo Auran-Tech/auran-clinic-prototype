@@ -4,9 +4,9 @@
 `Reports_View` preview; `Reports_Export` export. Export never grants broader data than preview.
 
 ## Flow
-Select report → set filters → Generate Preview → server returns columns/rows/summary metadata → export same normalized filter to PDF or Excel. Validate from<=to and clinic-local date boundaries converted to UTC query range.
+Select report from the list → open its Filters modal → apply filters → close Filters and open the Preview modal → refresh or export the same applied result as PDF, Excel, or CSV. Validate from<=to and clinic-local date boundaries converted to UTC query range.
 
-The current React Reports workspace offers four selectable report cards: Visits, Patients, Clinic Queue, and Doctor Activity. It shows one report panel at a time. Each report groups its available filters in a Filters dialog, with searchable doctor/status options where applicable. The toolbar shows a Clear action when filters are active. Export uses the applied values shown in the preview; changes left in an unsubmitted dialog do not affect export. Invalid date ranges cannot be applied.
+The current React Reports workspace lists four implemented reports: Visits, Patients, Clinic Queue, and Doctor Activity. Selecting a row opens that report's Filters dialog. The Preview dialog contains summary statistic cards, the table, and Refresh, PDF, Excel, and CSV actions; the report selection list itself has no KPI cards. Filters are searchable where applicable. Export uses the applied values shown in the preview; changes left in an unsubmitted dialog do not affect export. Invalid date ranges cannot be applied. PDF currently uses browser Print / Save as PDF; branded server-generated PDF is still future work.
 
 ## V1 reports
 1. Patients: filters From/To creation date, Gender; columns Patient Number, Name, Phone, Gender, Age, Conditions summary.
@@ -90,3 +90,9 @@ Backend [PR #154](https://github.com/Auran-Tech/auran-clinic-backend/pull/154) a
 - Unit date/query checks, hosted SQL permission matrix and browser E2E including an actual created `DOCTOR`-role user, empty activity counters, Platform actor denial and CSV export.
 
 **Remaining V1:** XLSX and branded PDF formats, approved multilingual/RTL labels and clinic-local display formatting, reliable monitoring/load budgets, generalized reporting API, paging/streaming, and independent security/clinical/privacy/operations acceptance. Dashboard totals remain operational indicators, not clinical completion attestations.
+
+## Local MVP report workflow — October 30, 2026
+
+The prototype and clinic frontend list report types. Selecting a report opens its filters; **Export** opens a preview after applying them. The frontend preview shows the report name, applied filters, Auran and clinic branding, clickable statistics, a shared sortable table with pagination, and refresh/PDF/Excel/CSV actions with progress feedback. The print layout repeats the table header and includes every filtered row, while the Excel workbook contains `Data` and `Summary` worksheets with filter and statistic metadata. The backend branding endpoint exposes only the current tenant's name, logo URL and timezone to `Reports_View` users.
+
+The live frontend still gets a bounded report result before paging it in the browser. Excel and PDF generation use that client result and the frontend's `Reports_Export` gate; the existing server CSV/XLSX export endpoints retain their own authorization gates. This local MVP workflow does not replace the documented target reporting API, server-side preview pagination, export auditing, or full production acceptance.
