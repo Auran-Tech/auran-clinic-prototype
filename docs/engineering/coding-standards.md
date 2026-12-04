@@ -4,8 +4,8 @@ Nullable reference types enabled; async I/O with `Async` suffix; cancellation to
 
 Prefer feature folders inside architectural projects when modules grow. Keep domain independent from EF/ASP.NET. Infrastructure implementations satisfy Application interfaces. Avoid generic repository abstractions that hide useful EF capabilities unless the existing codebase already standardizes them.
 
-## Angular/TypeScript
-Strict typing; feature-oriented organization; smart/container logic separated from reusable presentation where useful; RxJS streams cleaned up; no business rules duplicated in templates; typed API models/services; guards/interceptors centralized; no production state in localStorage except explicitly approved session strategy.
+## React/TypeScript
+Strict typing; feature-oriented organization; page logic separated from reusable presentation where useful; effects and subscriptions cleaned up; no business rules duplicated in components; typed API models and services; centralized session and route guards; no production state in localStorage except the explicitly approved session strategy.
 
 ## SQL/EF
 Migrations are forward-reviewable; add indexes/constraints deliberately; no destructive data change without migration plan; UTC datetime semantics; tenant filters and tenant-aware keys.

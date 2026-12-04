@@ -36,7 +36,7 @@ Platform Admin/provisioning/suspension are in V1. Clinic modules: auth/RBAC/sett
 1. Read relevant product decision, module spec, business rules, permission/security/API/database docs.
 2. Inspect current backend/frontend implementation and tests before designing.
 3. Identify implemented vs missing behavior; extend, do not duplicate foundation.
-4. Implement smallest complete vertical slice: domain/application → persistence/migration → API → Angular UI → tests/docs.
+4. Implement smallest complete vertical slice: domain/application → persistence/migration → API → React UI → tests/docs.
 5. Add permission catalog/localization when a new protected action is introduced.
 6. Add unit tests for invariants; integration tests for actor/tenant/permission/transaction/concurrency; UI/E2E for critical flow.
 7. Verify generated Swagger and API response/error behavior.
@@ -48,4 +48,4 @@ Platform Admin/provisioning/suspension are in V1. Clinic modules: auth/RBAC/sett
 Do not invent: medical decision rules; legal/compliance retention requirements; destructive migration/data deletion policy; permission grants; cross-tenant/platform ownership; new out-of-scope commercial feature. Record options/impact as OPEN_DECISION.
 
 ## Completion rule
-A feature is not complete without actor+tenant isolation, permission, validation, persistence integrity, transaction/concurrency consideration, stable errors, audit where required, Swagger, critical automated tests, Angular permission/error/loading behavior where applicable, and updated canonical docs.
+A feature is not complete without actor+tenant isolation, permission, validation, persistence integrity, transaction/concurrency consideration, stable errors, audit where required, Swagger, critical automated tests, React permission/error/loading behavior where applicable, and updated canonical docs.

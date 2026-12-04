@@ -4,7 +4,7 @@ AURAN Clinic V1 is a modular monolith backed by one SQL Server schema. Logical b
 ```mermaid
 flowchart LR
  P[Platform Admin] --> API[ASP.NET Core API]
- C[Clinic Angular App] --> API
+ C[Clinic React App] --> API
  API --> A[Application]
  A --> D[Domain]
  A --> I[Infrastructure]
@@ -12,6 +12,6 @@ flowchart LR
  I --> FS[File Storage]
 ```
 
-Backend solution target: `CMMS.Api`, `CMMS.Application`, `CMMS.Domain`, `CMMS.Infrastructure`, plus Unit/Integration test projects. No Shared project is required; shared application models live in the appropriate application namespace/project. Preserve the current repository naming if implementation has already standardized a newer solution name.
+The shipping backend solution contains `Auran.Clinic.Api`, `Auran.Clinic.Application`, `Auran.Clinic.Domain`, and `Auran.Clinic.Infrastructure`, plus unit and integration test projects. No Shared project is required; shared application models live in the appropriate application namespace/project.
 
 Architecture decisions: thin controllers; application use cases own orchestration; domain owns invariants; infrastructure owns EF/Identity/storage; configuration over customer forks; synchronous modular-monolith calls by default.
